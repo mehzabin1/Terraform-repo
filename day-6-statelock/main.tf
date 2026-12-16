@@ -32,3 +32,4 @@ resource "aws_subnet" "dev-pvt-2" {
     Name = "dev-subnet-2"
   }
 }
+
