@@ -23,3 +23,12 @@ resource "aws_internet_gateway" "dev" {
     Name = "dev-igw"
   }
 }
+resource "aws_subnet" "dev-pvt-2" {
+  cidr_block        = "10.0.1.0/24"
+  vpc_id            = aws_vpc.name.id
+  availability_zone = "us-east-1b"
+
+  tags = {
+    Name = "dev-subnet-2"
+  }
+}
