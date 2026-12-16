@@ -6,10 +6,14 @@ resource "aws_vpc" "name" {
     Name = "dev"
   }
 }
-resource "aws_internet_gateway" "dev" {
-  vpc_id = aws_vpc.name.id
+resource "aws_subnet" "dev-pub-1" {
+  cidr_block              = "10.0.0.0/24"
+  vpc_id                  = aws_vpc.name.id
+  availability_zone       = "us-east-1a"
+  map_public_ip_on_launch = true
 
   tags = {
-    Name = "dev-igw"
+    Name = "dev-subnet-1"
   }
 }
+
