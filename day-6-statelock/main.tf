@@ -16,4 +16,10 @@ resource "aws_subnet" "dev-pub-1" {
     Name = "dev-subnet-1"
   }
 }
+resource "aws_internet_gateway" "dev" {
+  vpc_id = aws_vpc.name.id
 
+  tags = {
+    Name = "dev-igw"
+  }
+}
