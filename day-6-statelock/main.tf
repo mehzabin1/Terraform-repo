@@ -32,4 +32,15 @@ resource "aws_subnet" "dev-pvt-2" {
     Name = "dev-subnet-2"
   }
 }
+resource "aws_route_table" "dev" {
+  vpc_id = aws_vpc.name.id
 
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.dev.id
+  }
+
+  tags = {
+    Name = "dev-public-rt"
+  }
+}
