@@ -1,0 +1,2 @@
+Hello! This file was created locally.
+Terraform file provisioner will transfer this file to EC2.
